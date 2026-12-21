@@ -96,6 +96,38 @@ No request body.
 | `result.merchantName`                 | `string`  | Your registered merchant name.                                                            |
 | `result.order`                        | `object`  | Order details (action, amount).                                                           |
 | `result._links`                       | `object`  | Available actions (HATEOAS links). Only actions valid for the current state are included. |
+| `result.refundRequest`                | `object \| null` | The transaction's latest [refund request](/direct-api/refund-transaction#the-refundrequest-object), or `null` when none was opened. |
+
+### Following a refund request
+
+Refunds are reviewed by Payzink, so a refund you asked for is not instant. `result.refundRequest.status` tells you
+where it stands: `pending`, `approved`, `completed`, `rejected` or `canceled`. When it becomes `completed` the
+transaction `state` is `REFUNDED` or `PARTIALLY_REFUNDED` and you have received the `PAYMENT.REFUNDED` webhook.
+
+```json
+{
+  "result": {
+    "reference": "c50f8ad8-4351-469a-90e5-3ae846826175",
+    "state": "PURCHASED",
+    "refundRequest": {
+      "reference": "0b6f6f0e-3c1a-4a7e-9a55-0f0f8a1f2c11",
+      "status": "rejected",
+      "amount": {
+        "currencyCode": "EUR",
+        "value": 5000
+      },
+      "reason": "other",
+      "description": null,
+      "decisionNote": "The order was delivered and confirmed by the customer.",
+      "cancelReason": null,
+      "createdAt": "2026-12-21T09:30:00+00:00",
+      "decidedAt": "2026-12-21T11:05:00+00:00",
+      "completedAt": null,
+      "canceledAt": null
+    }
+  }
+}
+```
 
 ### Available `_links` by state
 

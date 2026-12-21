@@ -77,6 +77,11 @@ STARTED ──► AWAIT_3DS(KYC) ──► AUTHORISED ──► CAPTURED
 | `FAILED`             | —       | —               | —      | —                | —             |
 | `CANCELED`           | —       | —               | —      | —                | —             |
 
+:::info
+Refund and Refund Action open a refund request that Payzink reviews. The state changes when the refund is made,
+not when you send the request. See [Refund a Transaction](/direct-api/refund-transaction).
+:::
+
 ## State transition triggers
 
 | From State           | To State             | Trigger                                            |

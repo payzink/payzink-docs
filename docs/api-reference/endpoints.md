@@ -42,9 +42,9 @@ A complete reference of all available Payzink API endpoints.
 | <span class="badge badge--get">GET</span>       | `/api/v1/payment/transaction/{reference}/info`                 | Get transaction info      | [Docs](/direct-api/transaction-info)   |
 | <span class="badge badge--post">POST</span>     | `/api/v1/payment/transaction/{reference}/capture`              | Capture a payment         | [Docs](/direct-api/capture)            |
 | <span class="badge badge--delete">DELETE</span> | `/api/v1/payment/transaction/{reference}/cancel`               | Cancel/void a transaction | [Docs](/direct-api/cancel-transaction) |
-| <span class="badge badge--post">POST</span>     | `/api/v1/payment/transaction/{reference}/refund`               | Refund a transaction      | [Docs](/direct-api/refund-transaction) |
+| <span class="badge badge--post">POST</span>     | `/api/v1/payment/transaction/{reference}/refund`               | Request a refund          | [Docs](/direct-api/refund-transaction) |
 | <span class="badge badge--delete">DELETE</span> | `/api/v1/payment/transaction/{ref}/action/{action_ref}/cancel` | Cancel a specific action  | [Docs](/direct-api/cancel-action)      |
-| <span class="badge badge--post">POST</span>     | `/api/v1/payment/transaction/{ref}/action/{action_ref}/refund` | Refund a specific action  | [Docs](/direct-api/refund-action)      |
+| <span class="badge badge--post">POST</span>     | `/api/v1/payment/transaction/{ref}/action/{action_ref}/refund` | Request an action refund  | [Docs](/direct-api/refund-action)      |
 
 ## Payment Domain (Customer-facing)
 
