@@ -36,6 +36,10 @@ This page lists all webhook event types that Payzink can send to your endpoint.
 
 ### Refund events
 
+Refunds asked through the API are reviewed by Payzink first (see
+[Refund a Transaction](/direct-api/refund-transaction)). These events are sent when the refund is made, not when
+the refund request is opened.
+
 | Event                             | Trigger                                |
 |-----------------------------------|----------------------------------------|
 | `PAYMENT.REFUNDED`                | A payment has been fully refunded.     |
