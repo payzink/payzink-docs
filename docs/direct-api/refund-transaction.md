@@ -121,7 +121,7 @@ The transaction is returned as it is now (its `state` has not changed yet) with 
 | `approved`  | Approved. The refund is being made.                                                                   |
 | `completed` | The customer was refunded. `PAYMENT.REFUNDED` was sent and the transaction state changed.             |
 | `rejected`  | Payzink did not approve the request. `decisionNote` says why.                                         |
-| `canceled`  | Closed without a refund: withdrawn from the console, or the payment changed (for example a chargeback). |
+| `canceled`  | Closed without a refund: canceled in the console, or the payment changed (for example a chargeback). |
 
 ### Errors — `403 Forbidden`
 
